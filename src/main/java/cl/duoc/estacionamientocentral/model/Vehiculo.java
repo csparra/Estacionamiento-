@@ -135,6 +135,20 @@ public abstract class Vehiculo implements IResumenVehiculo{
     }
 
 
+    @Override
+    public String mostrarResumen() {
+        return "Patente: " + patente +
+                "\nVehículo: " + marca + " " + modelo + " " + color + " (" + anioFabricacion + ")" +
+                "\nPropietario: " + propietario.getNombreCompleto() + " (" + propietario.getRut() + ")" +
+                "\nTeléfono: " + propietario.getTelefono() +
+                "\nIngreso: " + fechaIngreso +
+                "\nDeja llaves: " + (dejaLlaves ? "Sí" : "No") +
+                "\nEstado: " + estado +
+                "\nTarifa: $" + String.format("%,d", (int) getTarifa()).replace(',', '.');
+    }
+
+
+
     public abstract String getTipo();
 
     public abstract double calcularCostoBase();
