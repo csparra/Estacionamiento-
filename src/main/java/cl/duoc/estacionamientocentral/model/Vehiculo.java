@@ -116,6 +116,10 @@ public abstract class Vehiculo implements IResumenVehiculo{
         this.propietario = propietario;
     }
 
+    public String getNombrePropietario() {
+        return propietario.getNombreCompleto();
+    }
+
 
     @Override
     public String toString() {
